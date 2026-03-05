@@ -1,0 +1,38 @@
+name: Upload Build Artifact
+description: Upload build artifact GitHub action
+author: Lapiniot
+
+inputs:
+  name:
+    description: The name of the artifact (optional, applies only to single artifact file, otherwise original file name will be used).
+    required: false
+    default: "artifact"
+  path:
+    description: File path or wild-card pattern to describe artifact for upload.
+    required: true
+  include-hidden-files:
+    description: Whether to include hidden files.
+    required: false
+    default: false
+  retention-days:
+    description: Duration in days for retention policy.
+    required: false
+    default: 6
+  overwrite:
+    description: Whether an artifact with matching name should be overwritten with new one.
+    required: false
+    default: false
+
+outputs:
+  artifact-id:
+    description: Unique identifier for uploaded artifact. 
+  artifact-digest:
+    description: SHA-256 digest for the uploaded artifact.
+  artifact-download-url:
+    description: Browser download url, if the only artifact file was specified for upload.
+  artifact-download-urls:
+    description: Browser download url list (new-line delimited), if multiple artifacts have been uploaded.
+
+runs:
+  using: "node24"
+  main: dist/index.js

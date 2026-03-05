@@ -1,0 +1,40 @@
+{
+  "name": "upload-artifact",
+  "version": "1.0.0",
+  "description": "upload-artifact GH action",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "release": "ncc build src/index.ts -o dist"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "author": "Lapiniot",
+  "license": "MIT",
+  "keywords": [
+    "Actions",
+    "GitHub",
+    "Upload",
+    "Artifacts"
+  ],
+  "homepage": "https://github.com/Lapiniot/upload-artifact#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lapiniot/upload-artifact.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lapiniot/upload-artifact/issues"
+  },
+  "devDependencies": {
+    "@actions/core": "^3.0.0",
+    "@actions/artifact": "^6.2.0",
+    "@actions/github": "^9.0.0",
+    "@actions/glob": "^0.6.1",
+    "@types/node": "^25.3.3",
+    "typescript": "^5.9.3",
+    "@vercel/ncc": "^0.38.4",
+    "ts-node": "^10.9.2"
+  }
+}
