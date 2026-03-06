@@ -30,6 +30,14 @@ inputs:
   retention-days:
     description: Duration in days for retention policy.
     required: false
+  if-no-files-found:
+    description: >
+      What to do if no files were found using provided path or globbing pattern:
+        warn: Output warning, but do not fail action
+        error: Output error, and fail the action
+        ignore: Skip the action with no error or warning reported
+    required: false
+    default: warn
   overwrite:
     description: Whether an artifact with matching name should be overwritten with new one.
     required: false
@@ -40,14 +48,14 @@ outputs:
     description: Unique identifier for the uploaded artifact.
   artifact-digest:
     description: SHA-256 digest for the uploaded artifact.
-  artifact-download-url:
-    description: Browser download url, if the only artifact file was specified for upload.
+  artifact-url:
+    description: Download url, if the only artifact file was specified for upload.
   artifact-ids:
     description: Unique identifier list (new-line delimited), if multiple artifacts have been uploaded.
   artifact-digests:
     description: SHA-256 digest list(new-line delimited), if multiple artifacts have been uploaded.
-  artifact-download-urls:
-    description: Browser download url list (new-line delimited), if multiple artifacts have been uploaded.
+  artifact-urls:
+    description: Download url list (new-line delimited), if multiple artifacts have been uploaded.
 
 runs:
   using: "node24"

@@ -1,5 +1,5 @@
 import artifact, { ArtifactNotFoundError } from "@actions/artifact";
-import { debug, getBooleanInput, getInput, info, setFailed, setOutput } from "@actions/core";
+import { debug, getBooleanInput, getInput, info, warning, setFailed, setOutput } from "@actions/core";
 import { context } from "@actions/github";
 import path from "node:path";
 import { findMatches, getCommonDirectory, isDirectory } from "./fsUtils.js";
@@ -13,6 +13,11 @@ async function run() {
         const compressionLevel = parseNumberInRange(getInput("compression-level"), 0, 9, "compression-level");
         const retentionDays = parseInt(getInput("retention-days")) || undefined;
         const overwrite = getBooleanInput("overwrite");
+        const ifNoFilesFound = getInput("if-no-files-found") as "warn" | "error" | "ignore";
+        const validOptions = ["warn", "error", "ignore"];
+        if (!validOptions.includes(ifNoFilesFound)) {
+            throw new Error(`Invalid value for 'if-no-files-found', valid options are: ${validOptions.join(", ")}`)
+        }
 
         const candidates = await findMatches(pathPatterns, includeHiddenFiles);
         const filesToUpload: string[] = [];
@@ -27,7 +32,15 @@ async function run() {
         }
 
         if (filesToUpload.length === 0) {
-            throw `No files were found for: '${pathPatterns}'. No artifacts will be uploaded. `;
+            switch (ifNoFilesFound) {
+                case "warn":
+                    warning(`No files were found for: '${pathPatterns}'. No artifacts will be uploaded. `);
+                    return;
+                case "error":
+                    throw new Error(`No files were found for: '${pathPatterns}'. No artifacts will be uploaded.`);
+                case "ignore":
+                    return;
+            }
         } else if (!archive && filesToUpload.length > 1) {
             // Multiple files match globbing pattern and 'archive' option is disabled:
             // upload original uncompressed files one by one.
