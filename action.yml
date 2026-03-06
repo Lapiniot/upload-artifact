@@ -14,10 +14,22 @@ inputs:
     description: Whether to include hidden files.
     required: false
     default: false
+  archive:
+    description: Whether to archive files with zip before uploading
+    required: false
+    default: true
+  compression-level:
+    description: >
+      Zlib compression level for archive, should be within a range 0..9:
+      0 - no compression
+      1 - best speed
+      6 - default
+      9 - maximum compression
+    required: false
+    default: 6
   retention-days:
     description: Duration in days for retention policy.
     required: false
-    default: 6
   overwrite:
     description: Whether an artifact with matching name should be overwritten with new one.
     required: false
@@ -25,11 +37,15 @@ inputs:
 
 outputs:
   artifact-id:
-    description: Unique identifier for uploaded artifact. 
+    description: Unique identifier for the uploaded artifact.
   artifact-digest:
     description: SHA-256 digest for the uploaded artifact.
   artifact-download-url:
     description: Browser download url, if the only artifact file was specified for upload.
+  artifact-ids:
+    description: Unique identifier list (new-line delimited), if multiple artifacts have been uploaded.
+  artifact-digests:
+    description: SHA-256 digest list(new-line delimited), if multiple artifacts have been uploaded.
   artifact-download-urls:
     description: Browser download url list (new-line delimited), if multiple artifacts have been uploaded.
 
